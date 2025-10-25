@@ -6,22 +6,21 @@
   <title>生日快乐动画</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    /* ✅ Keep wallpaper intact */
+    /* ✅ Fullscreen centered layout */
     body {
       margin: 0;
       height: 100vh;
       display: flex;
-      justify-content: flex-start;
-      align-items: center;
+      justify-content: center; /* Horizontal center */
+      align-items: center; /* Vertical center */
+      flex-direction: column;
       text-align: center;
       background-size: cover;
       background-position: center;
-      flex-direction: column;
-      padding-top: 4vh; /* ⬆️ moved slightly higher */
       overflow: hidden;
     }
 
-    /* 🎯 Center content box */
+    /* 🎯 Centered content */
     .centered {
       transform: scale(0.7);
       opacity: 0;
@@ -32,7 +31,8 @@
       align-items: center;
       width: 90%;
       max-width: 500px;
-      text-align: center; /* ✅ ensure horizontal center */
+      position: relative;
+      z-index: 1;
     }
 
     body.loaded .centered {
@@ -40,19 +40,18 @@
       opacity: 1;
     }
 
-    /* 🧍‍♀️ Keep consistent size */
+    /* 🧍‍♀️ Text styles */
     h1 {
       font-size: clamp(1.8rem, 5vw, 2.2rem);
       margin: 0.5em 0;
-      text-align: center; /* ✅ horizontal center */
     }
 
     p {
       font-size: clamp(1rem, 3.5vw, 1.2rem);
       margin: 0.5em 0;
-      text-align: center; /* ✅ horizontal center */
     }
 
+    /* 💗 Button styles */
     button {
       margin-top: 15px;
       padding: 10px 20px;
@@ -63,14 +62,13 @@
       color: white;
       cursor: pointer;
       transition: transform 0.3s ease;
-      align-self: center; /* ✅ horizontal center */
     }
 
     button:hover {
       transform: scale(1.05);
     }
 
-    /* 🧨 Make confetti fall from the very top */
+    /* 🧨 Confetti canvas always below content */
     canvas#confetti {
       position: fixed;
       top: 0;
@@ -80,34 +78,32 @@
       pointer-events: none;
       z-index: 0;
     }
-
-    .centered {
-      position: relative;
-      z-index: 1; /* make sure text stays above confetti */
-    }
   </style>
 </head>
 <body>
   <div class="centered">
     <h1 class="fade-in">✨ 祝你生日快乐！ ✨</h1>
-    <p class="fade-in delay">愿你笑容常在，幸福永远！</p>
-    <button onclick="window.location.href='cake.html'">下一个惊喜 🎁</button>
+    <p class="fade-in delay">ヽ(●´∀`●)ﾉ</p>
+    <button onclick="window.location.href='cake.html'">搓搓🎁</button>
   </div>
+
   <canvas id="confetti"></canvas>
 
   <script src="script.js"></script>
   <script>
+    // Smooth entry animation
     window.addEventListener('load', () => {
       document.body.classList.add('loaded');
-    
     });
-  const button = document.querySelector("button");
-  button.addEventListener("touchstart", () => {
-    button.style.transform = "scale(1.1)";
-  });
-  button.addEventListener("touchend", () => {
-    button.style.transform = "scale(1)";
-  });
+
+    // Touch feedback for mobile
+    const button = document.querySelector("button");
+    button.addEventListener("touchstart", () => {
+      button.style.transform = "scale(1.1)";
+    });
+    button.addEventListener("touchend", () => {
+      button.style.transform = "scale(1)";
+    });
   </script>
 </body>
 </html>
