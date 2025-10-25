@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生日快乐动画</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ✅ Keep wallpaper intact */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+      flex-direction: column;
+      padding-top: 4vh; /* ⬆️ moved slightly higher */
+      overflow: hidden;
+    }
+
+    /* 🎯 Center content box */
+    .centered {
+      transform: scale(0.7);
+      opacity: 0;
+      transition: transform 0.8s ease, opacity 0.8s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 90%;
+      max-width: 500px;
+      text-align: center; /* ✅ ensure horizontal center */
+    }
+
+    body.loaded .centered {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* 🧍‍♀️ Keep consistent size */
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.2rem);
+      margin: 0.5em 0;
+      text-align: center; /* ✅ horizontal center */
+    }
+
+    p {
+      font-size: clamp(1rem, 3.5vw, 1.2rem);
+      margin: 0.5em 0;
+      text-align: center; /* ✅ horizontal center */
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: clamp(1rem, 3.5vw, 1.1rem);
+      border: none;
+      border-radius: 8px;
+      background-color: #ff80c0;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      align-self: center; /* ✅ horizontal center */
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    /* 🧨 Make confetti fall from the very top */
+    canvas#confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .centered {
+      position: relative;
+      z-index: 1; /* make sure text stays above confetti */
+    }
+  </style>
+</head>
+<body>
+  <div class="centered">
+    <h1 class="fade-in">✨ 祝你生日快乐！ ✨</h1>
+    <p class="fade-in delay">愿你笑容常在，幸福永远！</p>
+    <button onclick="window.location.href='cake.html'">下一个惊喜 🎁</button>
+  </div>
+  <canvas id="confetti"></canvas>
+
+  <script src="script.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      document.body.classList.add('loaded');
+    
+    });
+  const button = document.querySelector("button");
+  button.addEventListener("touchstart", () => {
+    button.style.transform = "scale(1.1)";
+  });
+  button.addEventListener("touchend", () => {
+    button.style.transform = "scale(1)";
+  });
+  </script>
+</body>
+</html>
